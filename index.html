@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>텐퍼센트커피 서면 인터뷰</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<style>
+/* Layout: BRIK 웹사이트처럼 흰 바탕 + #111 텍스트 + #F1F1F1 면. 한 화면에 한 단계, 좌측 라벨 / 우측 본문 2단(모바일 1단). */
+:root {
+  --bg: #ffffff;
+  --ink: #111111;
+  --sub: #666666;
+  --mute: #999999;
+  --line: #e2e2e2;
+  --surface: #f1f1f1;
+  --btn: #333333;
+  --inverse: #000000;
+  --inverse-ink: #d6d6d6;
+  --danger: #c0392b;
+  --font-ko: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --font-en: "Poppins", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { background: var(--bg); color: var(--ink); }
+body { margin: 0; font-family: var(--font-ko); font-size: 16px; line-height: 1.75; -webkit-font-smoothing: antialiased; word-break: keep-all; overflow-wrap: anywhere; }
+.wrap { max-width: 924px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 62px; }
+.logo { display: block; width: 92px; height: auto; color: var(--ink); }
+.top-meta { font-family: var(--font-en); font-size: 13px; color: var(--ink); white-space: nowrap; }
+.progress { height: 1px; background: var(--line); }
+.progress > i { display: block; height: 1px; width: 0; background: var(--ink); transition: width .4s ease; }
+.top-meta .count { font-variant-numeric: tabular-nums; color: var(--sub); margin-left: 10px; }
+
+/* labels */
+.eyebrow { font-family: var(--font-en); font-weight: 600; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; }
+.lede { color: var(--sub); font-size: 15px; }
+h1, h2 { font-weight: 500; letter-spacing: -.04em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(26px, 4.6vw, 40px); line-height: 1.4; }
+h2 { font-size: clamp(20px, 3vw, 24px); line-height: 1.5; }
+
+main { padding-block: 48px 96px; min-height: 60vh; }
+.step { display: none; }
+.step.on { display: block; animation: rise .35s ease both; }
+@keyframes rise { from { opacity: .4; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .step.on { animation: none; } .progress > i { transition: none; } }
+
+/* section head (INTERVIEW  정체성에 관한 질문) */
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; padding-top: 18px; border-top: 1px solid var(--ink); margin-bottom: 8px; }
+.sec-head .t { color: var(--mute); font-size: 15px; }
+.sec-note { color: var(--sub); font-size: 14px; margin: 0 0 40px; }
+
+/* question rows */
+.q { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 0 24px; margin-bottom: 44px; }
+.q-no { font-size: 17px; padding-top: 18px; }
+.q-box { background: var(--surface); padding: 18px 24px 22px; }
+.q-text { font-weight: 600; font-size: 17px; line-height: 1.6; letter-spacing: -.02em; margin: 0; }
+.q-hint { color: var(--sub); font-size: 14px; margin: 6px 0 0; }
+.q-answer { grid-column: 2; margin-top: 16px; }
+.q-answer label { display: block; font-size: 15px; margin-bottom: 4px; }
+textarea, input[type=text], select {
+  width: 100%; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 8px 0 10px;
+  font-size: 16px; line-height: 1.7; border-radius: 0; resize: vertical; transition: border-color .2s;
+}
+textarea { min-height: 96px; }
+textarea:focus, input[type=text]:focus, select:focus { outline: none; border-bottom-color: var(--ink); }
+::placeholder { color: #b5b5b5; }
+@media (max-width: 640px) {
+  .q { grid-template-columns: minmax(0, 1fr); }
+  .q-no { padding-top: 0; font-size: 14px; color: var(--sub); margin-bottom: 6px; }
+  .q-answer { grid-column: 1; }
+  .q-box { padding: 16px 18px 18px; }
+}
+
+/* cover */
+.cover-hero { display: grid; gap: 28px; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+.cover-hero .en { font-family: var(--font-en); font-size: 14px; color: var(--sub); }
+.letter { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 24px; padding-block: 44px; border-bottom: 1px solid var(--line); }
+.letter .lab { font-size: 15px; }
+.letter p { margin: 0 0 1em; max-width: 38em; }
+.letter .from { font-family: var(--font-en); font-weight: 600; letter-spacing: .04em; }
+.missions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.mission { background: var(--surface); padding: 18px 20px; font-size: 15px; line-height: 1.65; }
+.mission b { display: block; font-family: var(--font-en); font-weight: 500; font-size: 12px; letter-spacing: .1em; color: var(--sub); margin-bottom: 8px; }
+.mission-goal { margin: 20px 0 0; font-size: 15px; color: var(--sub); }
+.axes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.axis { border-top: 1px solid var(--ink); padding-top: 12px; font-size: 14px; color: var(--sub); line-height: 1.6; }
+.axis strong { display: block; color: var(--ink); font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+@media (max-width: 760px) {
+  .letter { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .missions { grid-template-columns: minmax(0, 1fr); }
+  .axes { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+}
+.resume-note { background: var(--surface); padding: 16px 20px; font-size: 15px; display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; justify-content: space-between; }
+
+/* info fields */
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 32px; margin-bottom: 40px; }
+.field label { display: block; font-size: 15px; margin-bottom: 2px; }
+.field label .req { color: var(--sub); font-size: 13px; margin-left: 4px; }
+@media (max-width: 560px) { .fields { grid-template-columns: minmax(0, 1fr); } }
+select { appearance: none; -webkit-appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: right 6px top 55%, right 0 top 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 20px; }
+.consent { background: var(--surface); padding: 20px 24px; font-size: 14px; color: var(--sub); line-height: 1.7; }
+.consent dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px 16px; margin: 0 0 14px; }
+.consent dt { color: var(--ink); }
+.consent dd { margin: 0; }
+.check { display: flex; gap: 10px; align-items: flex-start; color: var(--ink); font-size: 15px; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 4px 0 0; accent-color: var(--ink); flex: none; }
+
+/* keyword chips */
+.kw-block { margin-bottom: 48px; }
+.kw-block h2 { margin-bottom: 4px; }
+.kw-rule { color: var(--sub); font-size: 14px; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.kw-rule .count { color: var(--ink); font-variant-numeric: tabular-nums; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.chip { border: 0; background: var(--surface); padding: 9px 6px; font-size: 15px; font-weight: 500; cursor: pointer; transition: background .15s, color .15s; border-radius: 0; }
+.chip:hover { background: #e4e4e4; }
+.chip[aria-pressed=true] { background: var(--ink); color: #fff; }
+.chip.far[aria-pressed=true] { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); text-decoration: line-through; text-decoration-thickness: 1px; }
+.chip:disabled { opacity: .3; cursor: not-allowed; }
+.kw-extra { margin-top: 24px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 8px 0; }
+.kw-extra input { border-bottom: 0; text-align: center; }
+
+/* metaphor + images */
+.zmet { color: var(--sub); font-size: 14px; margin: 0 0 36px; max-width: 46em; }
+.part { margin-bottom: 52px; }
+.part-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 18px; }
+.part-head .eyebrow { font-size: 13px; }
+.frame { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+.frame div { background: var(--surface); padding: 16px 20px; font-size: 15px; line-height: 1.7; }
+.frame em { font-style: normal; color: var(--sub); }
+@media (max-width: 560px) { .frame { grid-template-columns: minmax(0, 1fr); } }
+.metaphor-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 18px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 18px; }
+.metaphor-line input { flex: 1 1 200px; width: auto; font-size: 18px; font-weight: 500; }
+.imgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+@media (max-width: 560px) { .imgs { grid-template-columns: minmax(0, 1fr); } }
+.slot-label { font-size: 15px; margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px; }
+.slot-label span:last-child { color: var(--sub); font-size: 13px; }
+.drop { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; max-width: 100%; background: var(--surface); cursor: pointer; overflow: hidden; color: var(--sub); font-size: 14px; text-align: center; }
+.drop:hover { background: #e9e9e9; }
+.drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.drop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.drop .plus { font-family: var(--font-en); font-size: 28px; font-weight: 300; line-height: 1; color: var(--ink); display: block; margin-bottom: 6px; }
+.drop .state { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(17,17,17,.82); color: #fff; font-size: 13px; padding: 6px 12px; text-align: left; }
+.drop .state.err { background: var(--danger); }
+.slot-actions { display: flex; gap: 14px; margin-top: 6px; font-size: 13px; }
+.linkbtn { background: none; border: 0; padding: 0; color: var(--sub); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 13px; }
+.slot textarea { min-height: 72px; margin-top: 8px; }
+
+/* nav buttons */
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+.btn { font-family: var(--font-en), var(--font-ko); font-weight: 500; font-size: 15px; border: 0; background: var(--btn); color: #fff; padding: 12px 26px; cursor: pointer; border-radius: 0; transition: background .15s; }
+.btn:hover { background: #000; }
+.btn:disabled { background: #bdbdbd; cursor: progress; }
+.btn.ghost { background: transparent; color: var(--ink); padding-inline: 0; }
+.btn.ghost:hover { text-decoration: underline; text-underline-offset: 4px; }
+.btn.lg { padding: 15px 34px; font-size: 16px; }
+.saved { font-size: 13px; color: var(--mute); font-variant-numeric: tabular-nums; }
+.error { color: var(--danger); font-size: 14px; margin-top: 14px; min-height: 1em; }
+.inline-confirm { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px; }
+
+/* done */
+.done { padding-block: 40px; display: grid; gap: 24px; max-width: 40em; }
+.done .eyebrow { color: var(--sub); }
+
+.demo-banner { background: var(--ink); color: #fff; font-size: 13px; text-align: center; padding: 6px 16px; }
+
+/* footer */
+footer { background: var(--inverse); color: var(--inverse-ink); padding-block: 40px 48px; font-size: 13px; line-height: 1.8; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-end; }
+footer .logo { color: #fff; width: 80px; margin-bottom: 14px; }
+footer .tag { font-family: var(--font-en); color: #fff; font-size: 13px; }
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="brik-logo" viewBox="0 0 254 54"><path fill="currentColor" d="M0 0h47v1h-47zM74 0h43v1h-43zM230 0h22v1h-22zM0 1h52v1h-52zM74 1h48v1h-48zM229 1h22v1h-22zM0 2h54v1h-54zM74 2h50v1h-50zM228 2h22v1h-22zM0 3h56v1h-56zM74 3h52v1h-52zM227 3h22v1h-22zM0 4h58v1h-58zM74 4h54v1h-54zM226 4h22v1h-22zM0 5h59v1h-59zM74 5h55v1h-55zM225 5h22v1h-22zM0 6h60v1h-60zM74 6h56v1h-56zM224 6h22v1h-22zM74 7h57v1h-57zM223 7h22v1h-22zM0 7h61v2h-61zM222 8h22v1h-22zM74 8h58v2h-58zM221 9h22v1h-22zM0 9h62v2h-62zM220 10h22v1h-22zM74 10h59v2h-59zM219 11h22v1h-22zM142 0h39v13h-39zM0 11h63v2h-63zM74 12h60v1h-60zM218 12h22v1h-22zM43 13h20v1h-20zM112 13h22v1h-22zM217 13h22v1h-22zM44 14h19v1h-19zM114 14h20v1h-20zM216 14h22v1h-22zM115 15h19v1h-19zM215 15h22v1h-22zM214 16h22v1h-22zM115 16h20v2h-20zM213 17h22v1h-22zM45 15h18v4h-18zM212 18h22v1h-22zM116 18h19v2h-19zM44 19h18v1h-18zM211 19h22v1h-22zM190 0h19v21h-19zM43 20h19v1h-19zM115 20h20v1h-20zM210 20h22v1h-22zM0 13h19v9h-19zM40 21h21v1h-21zM190 21h41v1h-41zM115 21h19v2h-19zM0 22h61v1h-61zM190 22h40v1h-40zM0 23h60v1h-60zM114 23h20v1h-20zM190 23h39v1h-39zM74 13h19v12h-19zM0 24h59v1h-59zM112 24h22v1h-22zM190 24h38v2h-38zM0 25h60v1h-60zM74 25h60v1h-60zM0 26h62v1h-62zM190 26h39v1h-39zM74 26h59v2h-59zM190 27h40v1h-40zM0 27h63v2h-63zM74 28h58v1h-58zM190 28h41v1h-41zM0 29h64v1h-64zM74 29h57v1h-57zM190 29h42v1h-42zM74 30h56v1h-56zM190 30h43v1h-43zM0 30h65v2h-65zM74 31h55v1h-55zM190 31h44v2h-44zM42 32h24v1h-24zM74 32h54v1h-54zM45 33h21v1h-21zM74 33h52v1h-52zM190 33h45v1h-45zM46 34h20v1h-20zM74 34h50v1h-50zM190 34h46v1h-46zM74 35h47v1h-47zM190 35h47v1h-47zM74 36h48v1h-48zM190 36h25v1h-25zM216 36h22v1h-22zM47 35h19v3h-19zM103 37h19v1h-19zM190 37h24v1h-24zM217 37h22v1h-22zM104 38h19v1h-19zM190 38h23v1h-23zM218 38h22v1h-22zM46 38h20v2h-20zM105 39h19v1h-19zM190 39h22v1h-22zM219 39h22v1h-22zM0 32h19v9h-19zM45 40h21v1h-21zM105 40h20v1h-20zM190 40h21v1h-21zM220 40h22v1h-22zM152 13h19v29h-19zM0 41h66v1h-66zM106 41h20v1h-20zM190 41h20v1h-20zM221 41h22v1h-22zM107 42h20v1h-20zM221 42h23v1h-23zM108 43h20v1h-20zM222 43h23v1h-23zM0 42h65v3h-65zM109 44h20v1h-20zM223 44h23v1h-23zM0 45h64v1h-64zM110 45h20v1h-20zM224 45h23v1h-23zM0 46h63v1h-63zM110 46h21v1h-21zM225 46h23v1h-23zM0 47h62v1h-62zM111 47h20v1h-20zM226 47h22v1h-22zM0 48h61v1h-61zM112 48h20v1h-20zM227 48h22v1h-22zM0 49h60v1h-60zM113 49h20v1h-20zM228 49h22v1h-22zM0 50h59v1h-59zM114 50h20v1h-20zM229 50h22v1h-22zM0 51h57v1h-57zM115 51h20v1h-20zM230 51h22v1h-22zM0 52h54v1h-54zM115 52h21v1h-21zM231 52h22v1h-22zM74 37h19v17h-19zM142 42h39v12h-39zM190 42h19v12h-19zM0 53h49v1h-49zM116 53h21v1h-21zM231 53h23v1h-23z"/></symbol>
+</svg>
+
+<div id="demoBanner" class="demo-banner" hidden>미리보기 모드입니다. 입력한 내용은 이 브라우저에만 저장되고 시트로 전송되지 않습니다.</div>
+
+<header class="top">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 254 54" role="img" aria-label="BRIK"><use href="#brik-logo"></use></svg>
+    <div class="top-meta"><span id="topTitle">Tenpercent Brand Messaging Survey</span><span class="count" id="stepCount"></span></div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+</header>
+
+<main class="wrap" id="app">
+  <!-- 각 단계(step)는 script의 SURVEY 설정으로 그려집니다 -->
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <svg class="logo" viewBox="0 0 254 54" role="img" aria-label="BRIK"><use href="#brik-logo"></use></svg>
+      <div class="tag">Build Idea, Realize Value</div>
+    </div>
+    <div>서울시 강남구 테헤란로 82길 15, 디아이타워 1293<br>www.brik.co.kr</div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   설문 설정 — 가맹점주/고객용을 만들 때는 이 SURVEY 블록만 고치면 됩니다.
+   ===================================================================== */
+var SURVEY = {
+  id: 'tenpercent-employee-v1',          // 브라우저 임시저장 구분용 (설문마다 다르게)
+  sheetName: '임직원',                    // 응답이 쌓일 시트 탭 이름
+  respondentType: '임직원',
+  enTitle: 'Tenpercent Brand Messaging Survey',
+  title: '텐퍼센트커피 브랜드 메시지 개발을 위한\n서면 인터뷰',
+  date: '2026년 11월',
+  letter: [
+    '안녕하세요. 텐퍼센트커피 브랜드 메시지 개발을 맡아 진행하고 있는 브랜딩 에이전시 브릭입니다.',
+    '텐퍼센트커피의 브랜드 메시지를 본격적으로 만들기 전에, 꼭 여쭙고 싶었던 질문들을 모아봤습니다.',
+    '어느 하나 쉽게 답할 수 있는 질문은 아닙니다. 그만큼 중요한 질문들이고, 그중에는 결국 저희가 답을 찾아야 할 것들도 있습니다.',
+    '좋은 브랜드는 정해진 공식을 따른다고 해서 나아지지 않는다고 생각합니다. 처음부터 브랜드를 일궈 가고 계신 분들, 그 곁을 오랫동안 지켜봐 오신 분들의 마음에 브랜드의 미래가 달려 있다고 믿습니다.',
+    '텐퍼센트커피를 아끼는 마음으로, 답할 수 있는 질문만이라도 편하게 적어 주시면 큰 힘이 되겠습니다. 텐퍼센트커피의 더 나은 내일을 위해 저희도 최선을 다하겠습니다.',
+    '감사합니다.'
+  ],
+  missions: [
+    'Mission 1|브랜드 현 상황을 정확하고 냉정하게 진단, 분석합니다',
+    'Mission 2|내부 구성원들의 공감대를 형성하고, 외부 고객의 기대를 담아냅니다',
+    'Mission 3|브랜드 메시지를 개발해 고객의 마음에 공명을 일으킬 수 있게 합니다'
+  ],
+  missionGoal: '브랜드 정체성이 더 단단해지고, 고객 메시지가 명확해져 더 오래 더 높이 나아갈 수 있는 기반을 만듭니다.',
+  info: [
+    { key: 'dept',   label: '부서', type: 'text', placeholder: '예) 운영팀' },
+    { key: 'role',   label: '직책', type: 'text', placeholder: '예) 매니저' },
+    { key: 'name',   label: '성명', type: 'text', placeholder: '홍길동' },
+    { key: 'tenure', label: '근속 기간', type: 'select', options: ['1년 미만', '1~3년', '3~5년', '5~10년', '10년 이상'] }
+  ],
+  consent: {
+    items: '부서, 직책, 성명, 근속 기간',
+    purpose: '텐퍼센트커피 브랜드 메시지 프로젝트의 설문 분석',
+    keep: '프로젝트 종료 후 지체 없이 파기',
+    note: '이 정보와 작성하신 답변은 이번 프로젝트를 위한 참고 자료로만 활용됩니다. 동의하지 않으실 수 있으며, 이 경우 설문 참여가 어렵습니다.'
+  },
+  sections: [
+    { en: 'Identity', title: '정체성에 관한 질문', questions: [
+      { key: 'q1', col: 'Q1 한 문장 표현', text: '텐퍼센트를 한두 마디 또는 한 문장으로 표현해 주세요.' },
+      { key: 'q2', col: 'Q2 핵심 가치', text: '텐퍼센트가 고객에게 제공하는 가장 핵심적인 가치는 무엇이라고 생각하시나요?' }
+    ]},
+    { en: 'Difference', title: '차별성에 관한 질문', questions: [
+      { key: 'q3', col: 'Q3 차별점', text: '텐퍼센트가 다른 커피 브랜드와 구분되는 차별점은 무엇일까요?', hint: '추구 가치, 스타일, 분위기, 느낌, 제품, 서비스 등' },
+      { key: 'q4', col: 'Q4 달라져야 할 점', text: '텐퍼센트가 다른 브랜드와 더욱 뚜렷하게 달라져야 할 점은 무엇일까요?' }
+    ]},
+    { en: 'Relationship', title: '관계성에 관한 질문', questions: [
+      { key: 'q5', col: 'Q5 고객과의 관계', text: '텐퍼센트는 오랜 고객들과 어떤 관계를 맺어 왔고, 지금은 어떤 관계에 있을까요?', hint: '예) 매일 들르는 단골집, 믿고 찾는 오랜 친구, 바쁜 하루 중 잠깐 숨 돌리는 곳처럼 자유롭게 표현해 주셔도 좋습니다.' },
+      { key: 'q6', col: 'Q6 늘어나야 할 고객', text: '텐퍼센트는 어떤 고객들이 더 많아져야 할까요? 어떤 고객들을 더 많이 만나고 싶으신가요?' }
+    ]},
+    { en: 'Continuity', title: '지속성에 관한 질문', questions: [
+      { key: 'q7', col: 'Q7 지켜 온 것', text: '텐퍼센트가 10년간 버리지 않고 지켜 온 것은 무엇일까요?' },
+      { key: 'q8', col: 'Q8 지켜 갈 것', text: '텐퍼센트가 앞으로 10년 동안도 꼭 지켜 갔으면 하는 것은 무엇인가요?' }
+    ]}
+  ],
+  keywords: ['퀄리티','빠른','섬세한','대범한','따뜻한','현대적','똑똑한','스페셜한','카리스마',
+             '깔끔한','느린','단호한','양보다 질','차가운','전통적','부드러운','노멀한','센스 있는',
+             '세련된','한국적','이국적','화끈한','가심비','가성비','평균의','활기찬'],
+  pickMin: 3, pickMax: 5,   // 가장 가까운 키워드 선택 개수
+  farMax: 3,                // 가장 거리가 먼 키워드 (선택 사항, 최대 개수)
+  imageCount: 4
+};
+
+/* 외부(Netlify 등)에 이 파일만 올려 쓸 때만 Apps Script 웹앱 주소를 넣으세요.
+   Apps Script 안에서 바로 열면 비워 둬도 됩니다. */
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8ljVLuIYRidcOPKHu2lp1JvHa6US66Ia6doazWHnPccEnSf6/exec';
+
+/* ===================================================================== */
+(function () {
+  'use strict';
+  var STORE_KEY = 'survey:' + SURVEY.id;
+  var hasGAS = typeof google !== 'undefined' && google.script && google.script.run;
+  var DEMO = !hasGAS && !SCRIPT_URL;
+  var app = document.getElementById('app');
+
+  // ---------- state ----------
+  function blank() {
+    return { rid: uid(), step: 0, info: {}, consent: false, answers: {}, near: [], far: [], kwExtra: '',
+             metaphor: '', metaphorWhy: '', images: [], submittedAt: null, savedAt: null };
+  }
+  function uid() {
+    var a = new Uint8Array(12); (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  var S = load() || blank();
+  function load() {
+    try { var raw = localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+  }
+  var saveTimer = null;
+  function save(now) {
+    clearTimeout(saveTimer);
+    var run = function () {
+      saveTimer = null;
+      S.savedAt = Date.now();
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); setSaved(); }
+      catch (e) { setSaved('이 브라우저에서는 자동 저장이 되지 않습니다. 창을 닫지 말고 끝까지 작성해 주세요.'); }
+    };
+    if (now) run(); else saveTimer = setTimeout(run, 400);
+  }
+  function setSaved(msg) {
+    var el = document.querySelector('.step.on .saved'); if (!el) return;
+    if (msg) { el.textContent = msg; return; }
+    var d = new Date(S.savedAt);
+    el.textContent = '자동 저장됨 · ' + d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+
+  // ---------- api ----------
+  function api(fn, arg) {
+    if (hasGAS) return new Promise(function (res, rej) {
+      google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](arg);
+    });
+    if (SCRIPT_URL) return fetch(SCRIPT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, arg: arg }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j.ok) return j.data; throw new Error(j.error || '서버 오류'); });
+    return new Promise(function (res) { setTimeout(function () {
+      res(fn === 'uploadImage' ? { fileId: 'demo-' + arg.slot, url: '#' } : { row: 2, updated: false });
+    }, 700); });
+  }
+
+  // ---------- helpers ----------
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function josa(w) { var c = w.charCodeAt(w.length - 1) - 0xAC00; return (c >= 0 && c <= 11171 && c % 28) ? '을' : '를'; }
+  function h(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; }
+
+  // step list: 0 cover, 1 info, 2..5 sections, 6 keywords, 7 metaphor+images, 8 done
+  var STEPS = ['cover', 'info'].concat(SURVEY.sections.map(function (_, i) { return 'sec' + i; })).concat(['keywords', 'metaphor', 'done']);
+  var LABELS = { info: '응답자 정보', keywords: '키워드', metaphor: '은유 · 이미지' };
+  var QUESTION_STEPS = STEPS.length - 2; // cover, done 제외
+
+  function navHtml(opts) {
+    return '<div class="error" role="alert"></div><div class="nav">' +
+      (opts.back ? '<button type="button" class="btn ghost" data-go="back">← 이전</button>' : '<span></span>') +
+      '<span class="saved" aria-live="polite"></span>' +
+      '<button type="button" class="btn" data-go="next">' + (opts.nextLabel || '다음') + '</button></div>';
+  }
+  function secHead(en, title, note) {
+    return '<div class="sec-head"><span class="eyebrow">Interview</span><span class="t">' + esc(title) + '</span></div>' +
+      (note ? '<p class="sec-note">' + esc(note) + '</p>' : '');
+  }
+
+  // ---------- render steps ----------
+  function renderCover() {
+    var resuming = S.savedAt && S.step > 0 && !S.submittedAt;
+    var axes = [['정체성', '우리는 누구인가?'], ['차별성', '우리는 어떻게 다른가?'], ['관계성', '우리는 누구와 관계 맺고 있는가?'], ['지속성', '우리가 멈추지 말아야 할 것들은?']];
+    return '<section class="step" data-step="cover">' +
+      '<div class="cover-hero"><div class="en">' + esc(SURVEY.enTitle) + ' · ' + esc(SURVEY.date) + '</div>' +
+      '<h1>' + esc(SURVEY.title).replace(/\n/g, '<br>') + '</h1>' +
+      (resuming ? '<div class="resume-note"><span>작성하던 설문이 있습니다. 이어서 작성하시겠어요?</span>' +
+        '<span class="inline-confirm"><button type="button" class="btn" data-act="resume">이어서 작성하기</button>' +
+        '<button type="button" class="btn ghost" data-act="restart">처음부터 다시</button></span></div>'
+        : '<div><button type="button" class="btn lg" data-go="next">시작하기</button></div>') +
+      '</div>' +
+      '<div class="letter"><div class="lab">들어가며</div><div>' +
+        SURVEY.letter.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+        '<p class="from">From. BRIK</p></div></div>' +
+      '<div class="letter"><div class="lab">프로젝트 목표</div><div>' +
+        '<div class="missions">' + SURVEY.missions.map(function (m) { var p = m.split('|'); return '<div class="mission"><b>' + esc(p[0]) + '</b>' + esc(p[1]) + '</div>'; }).join('') + '</div>' +
+        '<p class="mission-goal">' + esc(SURVEY.missionGoal) + '</p></div></div>' +
+      '<div class="letter"><div class="lab">질문의 구성</div><div><div class="axes">' +
+        axes.map(function (a) { return '<div class="axis"><strong>' + a[0] + '</strong>' + a[1] + '</div>'; }).join('') +
+        '</div><p class="mission-goal">약 15~20분 정도 걸립니다. 작성 중인 내용은 이 브라우저에 자동 저장되어, 창을 닫았다가 같은 기기·같은 브라우저로 다시 열면 이어서 쓸 수 있습니다.</p>' +
+        (resuming ? '' : '<div style="margin-top:28px"><button type="button" class="btn lg" data-go="next">시작하기</button></div>') +
+      '</div></div></section>';
+  }
+
+  function renderInfo() {
+    var c = SURVEY.consent;
+    return '<section class="step" data-step="info">' +
+      secHead('', '서면 인터뷰이의 정보를 적어 주세요', '기명 설문입니다. 이 정보와 작성하신 답변들은 이번 프로젝트를 위한 참고 자료로만 활용됩니다.') +
+      '<div class="fields">' + SURVEY.info.map(function (f) {
+        var id = 'f-' + f.key, v = S.info[f.key] || '';
+        var input = f.type === 'select'
+          ? '<select id="' + id + '" data-info="' + f.key + '"><option value="">선택해 주세요</option>' + f.options.map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>'
+          : '<input type="text" id="' + id + '" data-info="' + f.key + '" value="' + esc(v) + '" placeholder="' + esc(f.placeholder || '') + '" autocomplete="off">';
+        return '<div class="field"><label for="' + id + '">' + esc(f.label) + '<span class="req">필수</span></label>' + input + '</div>';
+      }).join('') + '</div>' +
+      '<div class="consent"><dl><dt>수집 항목</dt><dd>' + esc(c.items) + '</dd><dt>이용 목적</dt><dd>' + esc(c.purpose) + '</dd><dt>보유 기간</dt><dd>' + esc(c.keep) + '</dd></dl>' +
+      '<p style="margin:0 0 14px">' + esc(c.note) + '</p>' +
+      '<label class="check"><input type="checkbox" id="consent"' + (S.consent ? ' checked' : '') + '> 개인정보 수집·이용에 동의합니다. (필수)</label></div>' +
+      navHtml({ back: true }) + '</section>';
+  }
+
+  function renderSection(i) {
+    var sec = SURVEY.sections[i];
+    return '<section class="step" data-step="sec' + i + '">' +
+      secHead(sec.en, sec.title, '답하실 수 있는 질문에만 답변하셔도 좋습니다. 평소 생각해 오신 것들을 편안한 마음으로 적어 주세요.') +
+      sec.questions.map(function (q) {
+        var n = q.key.replace(/\D/g, '');
+        return '<div class="q"><div class="q-no">질문 ' + n + '.</div>' +
+          '<div class="q-box"><p class="q-text" id="lbl-' + q.key + '">' + esc(q.text) + '</p>' + (q.hint ? '<p class="q-hint">' + esc(q.hint) + '</p>' : '') + '</div>' +
+          '<div class="q-answer"><label for="a-' + q.key + '">답변</label><textarea id="a-' + q.key + '" data-answer="' + q.key + '" aria-describedby="lbl-' + q.key + '" placeholder="자유롭게 적어 주세요">' + esc(S.answers[q.key] || '') + '</textarea></div></div>';
+      }).join('') + navHtml({ back: true }) + '</section>';
+  }
+
+  function chipHtml(group) {
+    return '<div class="chips" data-group="' + group + '">' + SURVEY.keywords.map(function (k) {
+      return '<button type="button" class="chip' + (group === 'far' ? ' far' : '') + '" data-kw="' + esc(k) + '" aria-pressed="false">' + esc(k) + '</button>';
+    }).join('') + '</div>';
+  }
+  function renderKeywords() {
+    return '<section class="step" data-step="keywords">' +
+      secHead('', '키워드로 표현하기') +
+      '<div class="kw-block"><h2>텐퍼센트커피를 한 사람이라고 생각해 보세요.<br>그를 가장 잘 대변하는 키워드를 골라 주세요.</h2>' +
+      '<p class="kw-rule"><span>' + SURVEY.pickMin + '~' + SURVEY.pickMax + '개 선택</span><span class="count" id="nearCount"></span></p>' + chipHtml('near') + '</div>' +
+      '<div class="kw-block"><h2>반대로, 텐퍼센트와 가장 거리가 먼 키워드는요?</h2>' +
+      '<p class="kw-rule"><span>선택 사항 · 최대 ' + SURVEY.farMax + '개</span><span class="count" id="farCount"></span></p>' + chipHtml('far') + '</div>' +
+      '<div class="kw-extra"><label for="kwExtra" class="lede" style="display:block;text-align:center">더 추가하고 싶은 키워드가 있다면 따로 적어 주세요.</label>' +
+      '<input type="text" id="kwExtra" data-field="kwExtra" value="' + esc(S.kwExtra) + '" placeholder="예) 담백한, 꾸준한" autocomplete="off"></div>' +
+      navHtml({ back: true }) + '</section>';
+  }
+
+  function renderMetaphor() {
+    var slots = '';
+    for (var i = 1; i <= SURVEY.imageCount; i++) {
+      slots += '<div class="slot" data-slot="' + i + '"><div class="slot-label"><span>' + i + '번 이미지</span><span></span></div>' +
+        '<label class="drop"><input type="file" accept="image/*" aria-label="' + i + '번 이미지 올리기"><span class="ph"><span class="plus">+</span>이미지 올리기</span></label>' +
+        '<div class="slot-actions" hidden><button type="button" class="linkbtn" data-act="remove-img">이미지 삭제</button></div>' +
+        '<label class="lede" for="why-' + i + '" style="display:block;margin-top:14px;font-size:14px">이 이미지를 고른 이유</label>' +
+        '<textarea id="why-' + i + '" data-why="' + i + '" placeholder="간단히 적어 주세요"></textarea></div>';
+    }
+    return '<section class="step" data-step="metaphor">' +
+      secHead('', '은유로 표현하기') +
+      '<p class="zmet">‘은유 추출 기법(ZMET)’은 하버드 비즈니스 스쿨의 제럴드 잘트먼 교수가 개발한 소비자 심리 조사 방법입니다. 앞선 질문에 담지 못한 숨은 생각을 연상을 통해 들여다보기 위해 마련했습니다. 브랜드 정체성을 더욱 구체화하고 이미지화하는 데 큰 도움이 됩니다.</p>' +
+      '<div class="part"><div class="part-head"><span class="eyebrow">A. Metaphor</span><h2>비유와 은유로 텐퍼센트커피를 표현해 주세요.</h2></div>' +
+      '<div class="frame"><div>텐퍼센트는 <b>‘OOOO’이다.</b><br><em>그 이유는 이러이러하니까.</em></div><div>텐퍼센트는 <b>‘OOOO’ 같다.</b><br><em>그 이유는 이러이러하니까.</em></div></div>' +
+      '<div class="metaphor-line"><label for="metaphor">텐퍼센트는</label><input type="text" id="metaphor" data-field="metaphor" value="' + esc(S.metaphor) + '" placeholder="예) 동네의 작은 등대 같다" autocomplete="off"></div>' +
+      '<label for="metaphorWhy" class="lede" style="display:block;font-size:14px">그 이유는</label>' +
+      '<textarea id="metaphorWhy" data-field="metaphorWhy" placeholder="이러이러하니까.">' + esc(S.metaphorWhy) + '</textarea></div>' +
+      '<div class="part"><div class="part-head"><span class="eyebrow">B. Image</span><h2>텐퍼센트커피가 추구하는 가치, 감각, 분위기를 대변하는 이미지를 올려 주세요.</h2></div>' +
+      '<p class="lede" style="margin:-6px 0 24px">인물, 풍경, 동물, 제품, 건축 등 장르는 상관없습니다. 이미지를 찾아 4장을 올려 주시고, 고른 이유도 간단히 적어 주세요.</p>' +
+      '<div class="imgs">' + slots + '</div></div>' +
+      navHtml({ back: true, nextLabel: '제출하기' }) + '</section>';
+  }
+
+  function renderDone() {
+    return '<section class="step" data-step="done"><div class="done">' +
+      '<span class="eyebrow">Thank you</span>' +
+      '<h1>소중한 답변 감사합니다.</h1>' +
+      '<p class="lede" id="doneMsg">보내 주신 생각은 텐퍼센트커피의 브랜드 메시지를 만드는 데 귀하게 쓰겠습니다.</p>' +
+      '<div class="inline-confirm"><button type="button" class="btn" data-act="edit">답변 수정하기</button><span class="lede" style="font-size:13px">수정 후 다시 제출하면 이전 답변을 덮어씁니다.</span></div>' +
+      '<p style="font-family:var(--font-en);font-weight:600;letter-spacing:.04em;margin:0">From. BRIK</p>' +
+      '</div></section>';
+  }
+
+  app.appendChild(h(renderCover() + renderInfo() + SURVEY.sections.map(function (_, i) { return renderSection(i); }).join('') + renderKeywords() + renderMetaphor() + renderDone()));
+  if (DEMO) document.getElementById('demoBanner').hidden = false;
+
+  // ---------- show step ----------
+  function show(stepName, keepScroll) {
+    var idx = STEPS.indexOf(stepName); if (idx < 0) idx = 0;
+    S.step = idx;
+    Array.prototype.forEach.call(app.querySelectorAll('.step'), function (el) { el.classList.toggle('on', el.dataset.step === STEPS[idx]); });
+    var qIndex = idx; // 1..QUESTION_STEPS
+    var pct = idx === 0 ? 0 : stepName === 'done' ? 100 : Math.round((qIndex - 1) / QUESTION_STEPS * 100);
+    document.getElementById('progressBar').style.width = pct + '%';
+    document.getElementById('stepCount').textContent = (idx > 0 && stepName !== 'done') ? ('0' + qIndex).slice(-2) + ' / ' + ('0' + QUESTION_STEPS).slice(-2) : '';
+    if (stepName === 'keywords') syncChips();
+    if (stepName === 'metaphor') syncSlots();
+    if (S.savedAt) setSaved();
+    if (!keepScroll) window.scrollTo(0, 0);
+  }
+
+  // ---------- validation ----------
+  function errorBox() { return app.querySelector('.step.on .error'); }
+  function fail(msg) { var e = errorBox(); if (e) e.textContent = msg; return false; }
+  function validate(stepName) {
+    var e = errorBox(); if (e) e.textContent = '';
+    if (stepName === 'info') {
+      for (var i = 0; i < SURVEY.info.length; i++) {
+        var f = SURVEY.info[i];
+        if (!String(S.info[f.key] || '').trim()) { document.getElementById('f-' + f.key).focus(); return fail(f.label + josa(f.label) + ' 입력해 주세요.'); }
+      }
+      if (!S.consent) return fail('개인정보 수집·이용에 동의해 주셔야 다음으로 넘어갈 수 있습니다.');
+    }
+    if (stepName === 'keywords') {
+      if (S.near.length < SURVEY.pickMin) return fail('텐퍼센트를 대변하는 키워드를 ' + SURVEY.pickMin + '개 이상 골라 주세요.');
+    }
+    if (stepName === 'metaphor') {
+      if (uploading()) return fail('이미지를 올리는 중입니다. 잠시 후 다시 눌러 주세요.');
+    }
+    return true;
+  }
+
+  // ---------- inputs ----------
+  app.addEventListener('input', function (ev) {
+    var t = ev.target;
+    if (t.dataset.info) S.info[t.dataset.info] = t.value;
+    else if (t.dataset.answer) S.answers[t.dataset.answer] = t.value;
+    else if (t.dataset.field) S[t.dataset.field] = t.value;
+    else if (t.dataset.why) { slotState(+t.dataset.why).why = t.value; }
+    else return;
+    save();
+  });
+  app.addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (t.id === 'consent') { S.consent = t.checked; S.consentAt = t.checked ? new Date().toISOString() : null; save(true); }
+    else if (t.dataset.info) { S.info[t.dataset.info] = t.value; save(true); }
+    else if (t.type === 'file') { var slot = +t.closest('.slot').dataset.slot; if (t.files && t.files[0]) handleFile(slot, t.files[0]); t.value = ''; }
+  });
+
+  app.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button'); if (!b) return;
+    var cur = STEPS[S.step];
+    if (b.dataset.go === 'next') {
+      if (!validate(cur)) return;
+      if (cur === 'metaphor') { submit(b); return; }
+      show(STEPS[S.step + 1]); save(true);
+    } else if (b.dataset.go === 'back') {
+      show(STEPS[Math.max(0, S.step - 1)]); save(true);
+    } else if (b.dataset.kw) {
+      toggleKw(b.closest('.chips').dataset.group, b.dataset.kw);
+    } else if (b.dataset.act === 'resume') {
+      show(STEPS[Math.min(Math.max(resumeStep, 1), STEPS.length - 2)]);
+    } else if (b.dataset.act === 'restart') {
+      var wrap = b.parentNode;
+      wrap.innerHTML = '<span>작성한 내용이 모두 지워집니다.</span><button type="button" class="btn" data-act="restart-yes">지우고 새로 시작</button><button type="button" class="btn ghost" data-act="restart-no">취소</button>';
+    } else if (b.dataset.act === 'restart-yes') {
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      location.reload();
+    } else if (b.dataset.act === 'restart-no') {
+      b.parentNode.innerHTML = '<button type="button" class="btn" data-act="resume">이어서 작성하기</button><button type="button" class="btn ghost" data-act="restart">처음부터 다시</button>';
+    } else if (b.dataset.act === 'remove-img') {
+      var slot = +b.closest('.slot').dataset.slot; var st = slotState(slot);
+      st.fileId = null; st.url = null; st.thumb = null; st.status = null; save(true); syncSlots();
+    } else if (b.dataset.act === 'edit') {
+      S.submittedAt = null; show('info'); save(true);
+    }
+  });
+
+  // ---------- keywords ----------
+  function toggleKw(group, kw) {
+    var list = S[group], other = S[group === 'near' ? 'far' : 'near'];
+    var max = group === 'near' ? SURVEY.pickMax : SURVEY.farMax;
+    var at = list.indexOf(kw);
+    if (at >= 0) list.splice(at, 1);
+    else if (other.indexOf(kw) >= 0) return;
+    else if (list.length >= max) { fail('최대 ' + max + '개까지 고를 수 있습니다. 다른 키워드를 먼저 해제해 주세요.'); return; }
+    else list.push(kw);
+    var e = errorBox(); if (e) e.textContent = '';
+    syncChips(); save();
+  }
+  function syncChips() {
+    ['near', 'far'].forEach(function (g) {
+      var other = S[g === 'near' ? 'far' : 'near'];
+      Array.prototype.forEach.call(app.querySelectorAll('.chips[data-group=' + g + '] .chip'), function (c) {
+        var k = c.dataset.kw;
+        c.setAttribute('aria-pressed', S[g].indexOf(k) >= 0 ? 'true' : 'false');
+        c.disabled = other.indexOf(k) >= 0;
+      });
+    });
+    document.getElementById('nearCount').textContent = S.near.length ? S.near.length + '개 선택됨 · ' + S.near.join(', ') : '';
+    document.getElementById('farCount').textContent = S.far.length ? S.far.length + '개 선택됨' : '';
+  }
+
+  // ---------- images ----------
+  var busy = {};
+  function uploading() { for (var k in busy) if (busy[k]) return true; return false; }
+  function slotState(n) {
+    while (S.images.length < SURVEY.imageCount) S.images.push({});
+    return S.images[n - 1];
+  }
+  function syncSlots() {
+    for (var n = 1; n <= SURVEY.imageCount; n++) {
+      var st = slotState(n), el = app.querySelector('.slot[data-slot="' + n + '"]');
+      var drop = el.querySelector('.drop');
+      Array.prototype.forEach.call(drop.querySelectorAll('img,.state'), function (x) { x.remove(); });
+      drop.querySelector('.ph').hidden = !!st.thumb;
+      if (st.thumb) { var img = document.createElement('img'); img.alt = n + '번 이미지 미리보기'; img.src = st.thumb; drop.insertBefore(img, drop.firstChild); }
+      var msg = busy[n] ? '올리는 중…' : st.status === 'error' ? '업로드 실패 · 다시 눌러 올려 주세요' : st.fileId ? '저장됨' : '';
+      if (msg) { var s = document.createElement('span'); s.className = 'state' + (st.status === 'error' && !busy[n] ? ' err' : ''); s.textContent = msg; drop.appendChild(s); }
+      el.querySelector('.slot-actions').hidden = !st.fileId || busy[n];
+      el.querySelector('.slot-label span:last-child').textContent = st.fileId ? '변경하려면 이미지를 누르세요' : '';
+      var ta = el.querySelector('textarea'); if (document.activeElement !== ta) ta.value = st.why || '';
+    }
+  }
+  function readImage(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () { res(img); };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('이미지를 읽을 수 없습니다. JPG 또는 PNG 파일로 올려 주세요.')); };
+      img.src = url;
+    });
+  }
+  function draw(img, max, q) {
+    var r = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    var c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * r); c.height = Math.round(img.naturalHeight * r);
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', q);
+  }
+  function handleFile(n, file) {
+    var st = slotState(n);
+    if (!/^image\//.test(file.type) && !/\.(heic|heif)$/i.test(file.name)) { st.status = 'error'; syncSlots(); fail('이미지 파일만 올릴 수 있습니다.'); return; }
+    busy[n] = true; st.status = null; syncSlots();
+    readImage(file).then(function (img) {
+      var full = draw(img, 1600, 0.85);
+      st.thumb = draw(img, 480, 0.7);
+      syncSlots();
+      return api('uploadImage', { rid: S.rid, name: (S.info.name || '무기명').trim(), slot: n, mime: 'image/jpeg', data: full.split(',')[1], oldFileId: st.fileId || null });
+    }).then(function (r) {
+      st.fileId = r.fileId; st.url = r.url; st.status = 'ok';
+    }).catch(function (err) {
+      st.status = 'error'; st.fileId = null; st.url = null;
+      fail((err && err.message) || '업로드에 실패했습니다. 인터넷 연결을 확인하고 다시 올려 주세요.');
+    }).then(function () { busy[n] = false; save(true); syncSlots(); });
+  }
+
+  // ---------- submit ----------
+  function submit(btn) {
+    var fields = [['설문 구분', SURVEY.respondentType]];
+    SURVEY.info.forEach(function (f) { fields.push([f.label, S.info[f.key] || '']); });
+    fields.push(['개인정보 동의', S.consent ? '동의 (' + (S.consentAt || '').slice(0, 10) + ')' : '']);
+    SURVEY.sections.forEach(function (sec) { sec.questions.forEach(function (q) { fields.push([q.col, S.answers[q.key] || '']); }); });
+    fields.push(['가까운 키워드', S.near.join(', ')]);
+    fields.push(['먼 키워드', S.far.join(', ')]);
+    fields.push(['추가 키워드', S.kwExtra || '']);
+    fields.push(['은유', S.metaphor ? '텐퍼센트는 ' + S.metaphor : '']);
+    fields.push(['은유 이유', S.metaphorWhy || '']);
+    for (var n = 1; n <= SURVEY.imageCount; n++) {
+      var st = slotState(n);
+      fields.push([n + '번 이미지', st.url || '']);
+      fields.push([n + '번 이미지 이유', st.why || '']);
+    }
+    btn.disabled = true; btn.textContent = '제출 중…';
+    api('submitResponse', { rid: S.rid, sheet: SURVEY.sheetName, fields: fields })
+      .then(function () {
+        S.submittedAt = new Date().toISOString(); save(true); show('done');
+      })
+      .catch(function (err) { fail('제출하지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. (' + ((err && err.message) || err) + ') 작성한 내용은 그대로 저장되어 있습니다.'); })
+      .then(function () { btn.disabled = false; btn.textContent = '제출하기'; });
+  }
+
+  // 창을 닫거나 다른 앱으로 넘어갈 때 바로 저장
+  window.addEventListener('pagehide', function () { if (saveTimer) save(true); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && saveTimer) save(true); });
+
+  // ---------- boot ----------
+  document.title = SURVEY.title.replace(/\n/g, ' ');
+  var resumeStep = S.step;
+  if (S.submittedAt) show('done');
+  else show('cover');
+})();
+</script>
+
+</body>
+</html>

@@ -93,7 +93,7 @@ textarea:focus, input[type=text]:focus, select:focus { outline: none; border-bot
 .missions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .mission { background: var(--surface); padding: 18px 20px; font-size: 15px; line-height: 1.65; }
 .mission b { display: block; font-family: var(--font-en); font-weight: 500; font-size: 12px; letter-spacing: .1em; color: var(--sub); margin-bottom: 8px; }
-.mission-goal { margin: 20px 0 0; font-size: 15px; color: var(--sub); }
+.letter .mission-goal { margin: 48px 0 0; font-size: 15px; color: var(--sub); }
 .axes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .axis { border-top: 1px solid var(--ink); padding-top: 12px; font-size: 14px; color: var(--sub); line-height: 1.6; }
 .axis strong { display: block; color: var(--ink); font-size: 16px; font-weight: 600; margin-bottom: 4px; }
@@ -363,7 +363,7 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8lj
       (resuming ? '<div class="resume-note"><span>작성하던 설문이 있습니다. 이어서 작성하시겠어요?</span>' +
         '<span class="inline-confirm"><button type="button" class="btn" data-act="resume">이어서 작성하기</button>' +
         '<button type="button" class="btn ghost" data-act="restart">처음부터 다시</button></span></div>'
-        : '<div><button type="button" class="btn lg" data-go="next">시작하기</button></div>') +
+        : '') +
       '</div>' +
       '<div class="letter"><div class="lab">들어가며</div><div>' +
         SURVEY.letter.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +

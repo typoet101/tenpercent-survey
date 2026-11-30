@@ -180,6 +180,15 @@ footer { background: var(--inverse); color: var(--inverse-ink); padding-block: 4
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-end; }
 footer .logo { color: #fff; width: 80px; margin-bottom: 14px; }
 footer .tag { font-family: var(--font-en); color: #fff; font-size: 13px; }
+/* audience tabs */
+.aud-tabs { display: inline-flex; border: 1px solid var(--ink); }
+.aud-tabs button { appearance: none; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 15px; padding: 12px 26px; cursor: pointer; }
+.aud-tabs button + button { border-left: 1px solid var(--ink); }
+.aud-tabs button[aria-selected=true] { background: var(--ink); color: #fff; }
+.aud-pick { display: grid; gap: 12px; justify-items: start; }
+.aud-pick .lede { font-size: 14px; margin: 0; }
+.step[data-step=info] .aud-pick { margin: 4px 0 36px; }
+@media (max-width: 560px) { .aud-pick { justify-items: stretch; } .aud-tabs { display: flex; } .aud-tabs button { flex: 1; padding: 12px 10px; } }
 </style>
 </head>
 <body>
@@ -217,7 +226,8 @@ footer .tag { font-family: var(--font-en); color: #fff; font-size: 13px; }
 /* =====================================================================
    설문 설정 — 가맹점주/고객용을 만들 때는 이 SURVEY 블록만 고치면 됩니다.
    ===================================================================== */
-var SURVEY = {
+var SURVEYS = {};
+SURVEYS.employee = {
   id: 'tenpercent-employee-v1',          // 브라우저 임시저장 구분용 (설문마다 다르게)
   sheetName: '임직원',                    // 응답이 쌓일 시트 탭 이름
   respondentType: '임직원',
@@ -275,6 +285,64 @@ var SURVEY = {
   farMax: 3,                // 가장 거리가 먼 키워드 (선택 사항, 최대 개수)
   imageCount: 4
 };
+
+/* 가맹점주용: 임직원 설문을 바탕으로 다른 부분만 덮어씁니다. Q1~Q8 칸 이름은 임직원과 같게 두어 비교할 수 있게 했습니다. */
+SURVEYS.franchise = Object.assign({}, SURVEYS.employee, {
+  id: 'tenpercent-franchise-v1',
+  sheetName: '가맹점주',
+  respondentType: '가맹점주',
+  tabLabel: '가맹점주',
+  fileTag: '가맹',
+  info: [
+    { key: 'store',  label: '매장명', type: 'text', placeholder: '예) 강남역점' },
+    { key: 'region', label: '지역', type: 'select', options: ['서울', '경기·인천', '충청·대전', '경상·부산·대구', '전라·광주', '강원·제주'] },
+    { key: 'name',   label: '성명', type: 'text', placeholder: '홍길동' },
+    { key: 'tenure', label: '운영 기간', type: 'select', options: ['1년 미만', '1~3년', '3~5년', '5년 이상'] }
+  ],
+  consent: Object.assign({}, SURVEYS.employee.consent, { items: '매장명, 지역, 성명, 운영 기간' }),
+  minutes: '약 10분',
+  sectionNote: '정답은 없습니다. 매장에서 느끼신 그대로 짧게 적어 주세요. 답하기 어려운 질문은 비워 두셔도 괜찮습니다.',
+  sections: [
+    { en: 'Identity', title: '정체성에 관한 질문', questions: [
+      { key: 'q1', col: 'Q1 한 문장 표현', text: '지인에게 텐퍼센트커피를 한마디로 소개한다면 뭐라고 하시겠어요?', hint: '예) “커피 맛 하나는 확실한 곳”' },
+      { key: 'q2', col: 'Q2 핵심 가치', text: '손님들이 굳이 우리 매장을 찾아오는 가장 큰 이유는 무엇일까요?', hint: '맛, 가격, 양, 분위기, 가까워서 등' }
+    ]},
+    { en: 'Difference', title: '차별성에 관한 질문', questions: [
+      { key: 'q3', col: 'Q3 차별점', text: '근처 다른 카페와 비교했을 때, 우리 매장이 확실히 낫다고 느끼는 점은 무엇인가요?', hint: '메뉴, 원두, 인테리어, 서비스 등' },
+      { key: 'q4', col: 'Q4 달라져야 할 점', text: '다른 카페에 비해 ‘이건 좀 아쉽다’ 싶은 점이 있다면 무엇인가요?', hint: '손님에게 들은 말도 좋습니다.' }
+    ]},
+    { en: 'Relationship', title: '관계성에 관한 질문', questions: [
+      { key: 'q5', col: 'Q5 고객과의 관계', text: '우리 매장 단골손님에게 텐퍼센트커피는 어떤 곳일까요?', hint: '예) 매일 들르는 단골집, 출근길 필수 코스' },
+      { key: 'q6', col: 'Q6 늘어나야 할 고객', text: '앞으로 우리 매장에 어떤 손님이 더 많이 오셨으면 하나요?', hint: '예) 근처 직장인, 동네 주민, 학생, 가족 손님' }
+    ]},
+    { en: 'Continuity', title: '지속성에 관한 질문', questions: [
+      { key: 'q7', col: 'Q7 지켜 온 것', text: '처음 텐퍼센트커피를 선택하셨을 때와 지금, 변함없이 좋다고 느끼는 점은 무엇인가요?', hint: '브랜드, 맛, 본사 지원, 사람 등' },
+      { key: 'q8', col: 'Q8 지켜 갈 것', text: '앞으로도 ‘이것만은 바뀌지 않았으면’ 하는 점이 있다면요?', hint: '한 가지만 적어 주셔도 좋습니다.' }
+    ]}
+  ],
+  closing: { key: 'q9', col: 'Q9 본사에 바라는 점', title: 'Closing', text: '브랜드나 본사에 바라는 점이 있다면 편하게 적어 주세요.', hint: '선택 사항입니다. 비워 두셔도 됩니다.' },
+  pickMin: 1, pickMax: 3,
+  metaphor: {
+    zmet: false,
+    heading: '텐퍼센트커피가 사람이라면, 어떤 사람일까요?',
+    label: '텐퍼센트커피는',
+    placeholder: '예) 무뚝뚝하지만 성실한 동네 형 같은 사람',
+    whyPlaceholder: '왜 그렇게 느끼셨는지 간단히 적어 주세요.'
+  },
+  imageCount: 2,
+  imageHeading: '텐퍼센트커피의 분위기와 닮은 이미지가 있다면 올려 주세요.',
+  imageLede: '선택 사항입니다. 사진, 풍경, 물건 무엇이든 좋아요. 2장까지 올리고, 고른 이유를 한 줄로 적어 주세요.'
+});
+SURVEYS.employee.tabLabel = '내부 구성원';
+
+/* 어떤 설문을 보여 줄지: 주소 끝 #franchise 또는 ?t=franchise, 아니면 마지막으로 고른 탭 */
+var SURVEY_TYPE = (function () {
+  var m = (location.hash || '').match(/^#(employee|franchise)/) || (location.search || '').match(/[?&]t=(employee|franchise)/);
+  if (m) return m[1];
+  try { var t = localStorage.getItem('survey:type'); if (SURVEYS[t]) return t; } catch (e) {}
+  return 'employee';
+})();
+var SURVEY = SURVEYS[SURVEY_TYPE];
 
 /* 외부(Netlify 등)에 이 파일만 올려 쓸 때만 Apps Script 웹앱 주소를 넣으세요.
    Apps Script 안에서 바로 열면 비워 둬도 됩니다. */
@@ -353,13 +421,21 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8lj
       (note ? '<p class="sec-note">' + esc(note) + '</p>' : '');
   }
 
+  function audTabs(where) {
+    return '<div class="aud-pick"><div class="aud-tabs" role="tablist" aria-label="응답자 구분">' +
+      ['employee', 'franchise'].map(function (t) {
+        return '<button type="button" role="tab" data-aud="' + t + '" data-where="' + where + '" aria-selected="' + (t === SURVEY_TYPE) + '">' + esc(SURVEYS[t].tabLabel) + '</button>';
+      }).join('') + '</div>' +
+      (where === 'cover' ? '<p class="lede">해당하는 쪽을 고른 뒤 시작해 주세요.</p>' : '') + '</div>';
+  }
+
   // ---------- render steps ----------
   function renderCover() {
     var resuming = S.savedAt && S.step > 0 && !S.submittedAt;
     var axes = [['정체성', '우리는 누구인가?'], ['차별성', '우리는 어떻게 다른가?'], ['관계성', '우리는 누구와 관계 맺고 있는가?'], ['지속성', '우리가 멈추지 말아야 할 것들은?']];
     return '<section class="step" data-step="cover">' +
       '<div class="cover-hero"><div class="en">' + esc(SURVEY.enTitle) + ' · ' + esc(SURVEY.date) + '</div>' +
-      '<h1>' + esc(SURVEY.title).replace(/\n/g, '<br>') + '</h1>' +
+      '<h1>' + esc(SURVEY.title).replace(/\n/g, '<br>') + '</h1>' + audTabs('cover') +
       (resuming ? '<div class="resume-note"><span>작성하던 설문이 있습니다. 이어서 작성하시겠어요?</span>' +
         '<span class="inline-confirm"><button type="button" class="btn" data-act="resume">이어서 작성하기</button>' +
         '<button type="button" class="btn ghost" data-act="restart">처음부터 다시</button></span></div>'
@@ -373,7 +449,7 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8lj
         '<p class="mission-goal">' + esc(SURVEY.missionGoal) + '</p></div></div>' +
       '<div class="letter"><div class="lab">질문의 구성</div><div><div class="axes">' +
         axes.map(function (a) { return '<div class="axis"><strong>' + a[0] + '</strong>' + a[1] + '</div>'; }).join('') +
-        '</div><p class="mission-goal">약 15~20분 정도 걸립니다. 작성 중인 내용은 이 브라우저에 자동 저장되어, 창을 닫았다가 같은 기기·같은 브라우저로 다시 열면 이어서 쓸 수 있습니다.</p>' +
+        '</div><p class="mission-goal">' + (SURVEY.minutes || '약 15~20분') + ' 정도 걸립니다. 작성 중인 내용은 이 브라우저에 자동 저장되어, 창을 닫았다가 같은 기기·같은 브라우저로 다시 열면 이어서 쓸 수 있습니다.</p>' +
         (resuming ? '' : '<div style="margin-top:28px"><button type="button" class="btn lg" data-go="next">시작하기</button></div>') +
       '</div></div></section>';
   }
@@ -382,6 +458,7 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8lj
     var c = SURVEY.consent;
     return '<section class="step" data-step="info">' +
       secHead('', '서면 인터뷰이의 정보를 적어 주세요', '기명 설문입니다. 이 정보와 작성하신 답변들은 이번 프로젝트를 위한 참고 자료로만 활용됩니다.') +
+      audTabs('info') +
       '<div class="fields">' + SURVEY.info.map(function (f) {
         var id = 'f-' + f.key, v = S.info[f.key] || '';
         var input = f.type === 'select'
@@ -398,7 +475,7 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8lj
   function renderSection(i) {
     var sec = SURVEY.sections[i];
     return '<section class="step" data-step="sec' + i + '">' +
-      secHead(sec.en, sec.title, '답하실 수 있는 질문에만 답변하셔도 좋습니다. 평소 생각해 오신 것들을 편안한 마음으로 적어 주세요.') +
+      secHead(sec.en, sec.title, SURVEY.sectionNote || '답하실 수 있는 질문에만 답변하셔도 좋습니다. 평소 생각해 오신 것들을 편안한 마음으로 적어 주세요.') +
       sec.questions.map(function (q) {
         var n = q.key.replace(/\D/g, '');
         return '<div class="q"><div class="q-no">질문 ' + n + '.</div>' +
@@ -416,7 +493,7 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8lj
     return '<section class="step" data-step="keywords">' +
       secHead('', '키워드로 표현하기') +
       '<div class="kw-block"><h2>텐퍼센트커피를 한 사람이라고 생각해 보세요.<br>그를 가장 잘 대변하는 키워드를 골라 주세요.</h2>' +
-      '<p class="kw-rule"><span>' + SURVEY.pickMin + '~' + SURVEY.pickMax + '개 선택</span><span class="count" id="nearCount"></span></p>' + chipHtml('near') + '</div>' +
+      '<p class="kw-rule"><span>' + (SURVEY.pickMin > 1 ? SURVEY.pickMin + '~' + SURVEY.pickMax + '개 선택' : '최대 ' + SURVEY.pickMax + '개 선택') + '</span><span class="count" id="nearCount"></span></p>' + chipHtml('near') + '</div>' +
       '<div class="kw-block"><h2>반대로, 텐퍼센트와 가장 거리가 먼 키워드는요?</h2>' +
       '<p class="kw-rule"><span>선택 사항 · 최대 ' + SURVEY.farMax + '개</span><span class="count" id="farCount"></span></p>' + chipHtml('far') + '</div>' +
       '<div class="kw-extra"><label for="kwExtra" class="lede" style="display:block;text-align:center">더 추가하고 싶은 키워드가 있다면 따로 적어 주세요.</label>' +
@@ -433,17 +510,22 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8lj
         '<label class="lede" for="why-' + i + '" style="display:block;margin-top:14px;font-size:14px">이 이미지를 고른 이유</label>' +
         '<textarea id="why-' + i + '" data-why="' + i + '" placeholder="간단히 적어 주세요"></textarea></div>';
     }
+    var M = SURVEY.metaphor || {};
+    var cl = SURVEY.closing;
     return '<section class="step" data-step="metaphor">' +
       secHead('', '은유로 표현하기') +
-      '<p class="zmet">‘은유 추출 기법(ZMET)’은 하버드 비즈니스 스쿨의 제럴드 잘트먼 교수가 개발한 소비자 심리 조사 방법입니다. 앞선 질문에 담지 못한 숨은 생각을 연상을 통해 들여다보기 위해 마련했습니다. 브랜드 정체성을 더욱 구체화하고 이미지화하는 데 큰 도움이 됩니다.</p>' +
-      '<div class="part"><div class="part-head"><span class="eyebrow">A. Metaphor</span><h2>비유와 은유로 텐퍼센트커피를 표현해 주세요.</h2></div>' +
-      '<div class="frame"><div>텐퍼센트는 <b>‘OOOO’이다.</b><br><em>그 이유는 이러이러하니까.</em></div><div>텐퍼센트는 <b>‘OOOO’ 같다.</b><br><em>그 이유는 이러이러하니까.</em></div></div>' +
-      '<div class="metaphor-line"><label for="metaphor">텐퍼센트는</label><input type="text" id="metaphor" data-field="metaphor" value="' + esc(S.metaphor) + '" placeholder="예) 동네의 작은 등대 같다" autocomplete="off"></div>' +
+      (M.zmet === false ? '' : '<p class="zmet">‘은유 추출 기법(ZMET)’은 하버드 비즈니스 스쿨의 제럴드 잘트먼 교수가 개발한 소비자 심리 조사 방법입니다. 앞선 질문에 담지 못한 숨은 생각을 연상을 통해 들여다보기 위해 마련했습니다. 브랜드 정체성을 더욱 구체화하고 이미지화하는 데 큰 도움이 됩니다.</p>') +
+      '<div class="part"><div class="part-head"><span class="eyebrow">A. Metaphor</span><h2>' + esc(M.heading || '비유와 은유로 텐퍼센트커피를 표현해 주세요.') + '</h2></div>' +
+      (M.heading ? '' : '<div class="frame"><div>텐퍼센트는 <b>‘OOOO’이다.</b><br><em>그 이유는 이러이러하니까.</em></div><div>텐퍼센트는 <b>‘OOOO’ 같다.</b><br><em>그 이유는 이러이러하니까.</em></div></div>') +
+      '<div class="metaphor-line"><label for="metaphor">' + esc(M.label || '텐퍼센트는') + '</label><input type="text" id="metaphor" data-field="metaphor" value="' + esc(S.metaphor) + '" placeholder="' + esc(M.placeholder || '예) 동네의 작은 등대 같다') + '" autocomplete="off"></div>' +
       '<label for="metaphorWhy" class="lede" style="display:block;font-size:14px">그 이유는</label>' +
-      '<textarea id="metaphorWhy" data-field="metaphorWhy" placeholder="이러이러하니까.">' + esc(S.metaphorWhy) + '</textarea></div>' +
-      '<div class="part"><div class="part-head"><span class="eyebrow">B. Image</span><h2>텐퍼센트커피가 추구하는 가치, 감각, 분위기를 대변하는 이미지를 올려 주세요.</h2></div>' +
-      '<p class="lede" style="margin:-6px 0 24px">인물, 풍경, 동물, 제품, 건축 등 장르는 상관없습니다. 이미지를 찾아 4장을 올려 주시고, 고른 이유도 간단히 적어 주세요.</p>' +
+      '<textarea id="metaphorWhy" data-field="metaphorWhy" placeholder="' + esc(M.whyPlaceholder || '이러이러하니까.') + '">' + esc(S.metaphorWhy) + '</textarea></div>' +
+      '<div class="part"><div class="part-head"><span class="eyebrow">B. Image</span><h2>' + esc(SURVEY.imageHeading || '텐퍼센트커피가 추구하는 가치, 감각, 분위기를 대변하는 이미지를 올려 주세요.') + '</h2></div>' +
+      '<p class="lede" style="margin:-6px 0 24px">' + esc(SURVEY.imageLede || '인물, 풍경, 동물, 제품, 건축 등 장르는 상관없습니다. 이미지를 찾아 4장을 올려 주시고, 고른 이유도 간단히 적어 주세요.') + '</p>' +
       '<div class="imgs">' + slots + '</div></div>' +
+      (cl ? '<div class="part"><div class="part-head"><span class="eyebrow">C. ' + esc(cl.title) + '</span><h2 id="lbl-' + cl.key + '">' + esc(cl.text) + '</h2></div>' +
+        (cl.hint ? '<p class="lede" style="margin:-6px 0 16px">' + esc(cl.hint) + '</p>' : '') +
+        '<textarea id="a-' + cl.key + '" data-answer="' + cl.key + '" aria-labelledby="lbl-' + cl.key + '" placeholder="자유롭게 적어 주세요">' + esc(S.answers[cl.key] || '') + '</textarea></div>' : '') +
       navHtml({ back: true, nextLabel: '제출하기' }) + '</section>';
   }
 
@@ -515,6 +597,14 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8lj
 
   app.addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
+    if (b.dataset.aud) {
+      if (b.dataset.aud === SURVEY_TYPE) return;
+      if (saveTimer) save(true);
+      try { localStorage.setItem('survey:type', b.dataset.aud); } catch (e) {}
+      location.hash = b.dataset.aud + (b.dataset.where === 'info' ? '-info' : '');
+      location.reload();
+      return;
+    }
     var cur = STEPS[S.step];
     if (b.dataset.go === 'next') {
       if (!validate(cur)) return;
@@ -610,7 +700,7 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8lj
       var full = draw(img, 1600, 0.85);
       st.thumb = draw(img, 480, 0.7);
       syncSlots();
-      return api('uploadImage', { rid: S.rid, name: (S.info.name || '무기명').trim(), slot: n, mime: 'image/jpeg', data: full.split(',')[1], oldFileId: st.fileId || null });
+      return api('uploadImage', { rid: S.rid, name: (SURVEY.fileTag ? SURVEY.fileTag + '_' + (S.info.store || '').trim() + '_' : '') + (S.info.name || '무기명').trim(), slot: n, mime: 'image/jpeg', data: full.split(',')[1], oldFileId: st.fileId || null });
     }).then(function (r) {
       st.fileId = r.fileId; st.url = r.url; st.status = 'ok';
     }).catch(function (err) {
@@ -628,13 +718,14 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8lj
     fields.push(['가까운 키워드', S.near.join(', ')]);
     fields.push(['먼 키워드', S.far.join(', ')]);
     fields.push(['추가 키워드', S.kwExtra || '']);
-    fields.push(['은유', S.metaphor ? '텐퍼센트는 ' + S.metaphor : '']);
+    fields.push(['은유', S.metaphor ? ((SURVEY.metaphor && SURVEY.metaphor.label) || '텐퍼센트는') + ' ' + S.metaphor : '']);
     fields.push(['은유 이유', S.metaphorWhy || '']);
     for (var n = 1; n <= SURVEY.imageCount; n++) {
       var st = slotState(n);
       fields.push([n + '번 이미지', st.url || '']);
       fields.push([n + '번 이미지 이유', st.why || '']);
     }
+    if (SURVEY.closing) fields.push([SURVEY.closing.col, S.answers[SURVEY.closing.key] || '']);
     btn.disabled = true; btn.textContent = '제출 중…';
     api('submitResponse', { rid: S.rid, sheet: SURVEY.sheetName, fields: fields })
       .then(function () {
@@ -650,8 +741,12 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8lj
 
   // ---------- boot ----------
   document.title = SURVEY.title.replace(/\n/g, ' ');
+  try { localStorage.setItem('survey:type', SURVEY_TYPE); } catch (e) {}
   var resumeStep = S.step;
+  var toInfo = /-info$/.test(location.hash || '');
+  if (toInfo) { try { history.replaceState(null, '', location.pathname + location.search + '#' + SURVEY_TYPE); } catch (e) {} }
   if (S.submittedAt) show('done');
+  else if (toInfo) show('info');
   else show('cover');
 })();
 </script>

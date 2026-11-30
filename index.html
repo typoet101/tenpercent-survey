@@ -349,7 +349,7 @@ var SURVEY = SURVEYS[SURVEY_TYPE];
 var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8ljVLuIYRidcOPKHu2lp1JvHa6US66Ia6doazWHnPccEnSf6/exec';
 
 /* ===================================================================== */
-(function () {
+function startSurvey(startAt) {
   'use strict';
   var STORE_KEY = 'survey:' + SURVEY.id;
   var hasGAS = typeof google !== 'undefined' && google.script && google.script.run;
@@ -600,9 +600,10 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8lj
     if (b.dataset.aud) {
       if (b.dataset.aud === SURVEY_TYPE) return;
       if (saveTimer) save(true);
-      try { localStorage.setItem('survey:type', b.dataset.aud); } catch (e) {}
-      location.hash = b.dataset.aud + (b.dataset.where === 'info' ? '-info' : '');
-      location.reload();
+      // 새로고침 없이 같은 화면에서 설문을 바꿉니다 (Apps Script 화면에서도 동작)
+      SURVEY_TYPE = b.dataset.aud; SURVEY = SURVEYS[SURVEY_TYPE];
+      var fresh = app.cloneNode(false); app.parentNode.replaceChild(fresh, app);
+      startSurvey(b.dataset.where === 'info' ? 'info' : null);
       return;
     }
     var cur = STEPS[S.step];
@@ -746,9 +747,10 @@ var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwyPrMO0TdXojlUad0i8lj
   var toInfo = /-info$/.test(location.hash || '');
   if (toInfo) { try { history.replaceState(null, '', location.pathname + location.search + '#' + SURVEY_TYPE); } catch (e) {} }
   if (S.submittedAt) show('done');
-  else if (toInfo) show('info');
+  else if (toInfo || startAt === 'info') show('info');
   else show('cover');
-})();
+}
+startSurvey();
 </script>
 
 </body>

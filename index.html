@@ -189,6 +189,19 @@ footer .tag { font-family: var(--font-en); color: #fff; font-size: 13px; }
 .aud-pick .lede { font-size: 14px; margin: 0; }
 .step[data-step=info] .aud-pick { margin: 4px 0 36px; }
 @media (max-width: 560px) { .aud-pick { justify-items: stretch; } .aud-tabs { display: flex; } .aud-tabs button { flex: 1; padding: 12px 10px; } }
+/* offline form download */
+.top-right { display: flex; align-items: center; gap: 20px; min-width: 0; }
+.dl { position: relative; font-size: 13px; }
+.dl summary { list-style: none; cursor: pointer; border: 1px solid var(--ink); padding: 5px 12px; white-space: nowrap; line-height: 1.5; }
+.dl summary::-webkit-details-marker { display: none; }
+.dl summary::after { content: " ↓"; font-family: var(--font-en); }
+.dl[open] summary { background: var(--ink); color: #fff; }
+.dl-menu { position: absolute; right: 0; top: calc(100% + 8px); width: 260px; background: var(--bg); border: 1px solid var(--ink); padding: 14px 16px 6px; z-index: 40; }
+.dl-menu p { margin: 0 0 8px; font-size: 13px; line-height: 1.6; color: var(--sub); }
+.dl-menu a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-family: var(--font-en); font-weight: 600; font-size: 14px; }
+.dl-menu a span { font-family: var(--font-ko); font-weight: 400; font-size: 13px; color: var(--sub); }
+.dl-menu a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { #topTitle { display: none; } .top-right { gap: 12px; } }
 </style>
 </head>
 <body>
@@ -203,7 +216,17 @@ footer .tag { font-family: var(--font-en); color: #fff; font-size: 13px; }
 <header class="top">
   <div class="wrap">
     <svg class="logo" viewBox="0 0 254 54" role="img" aria-label="BRIK"><use href="#brik-logo"></use></svg>
-    <div class="top-meta"><span id="topTitle">Tenpercent Brand Messaging Survey</span><span class="count" id="stepCount"></span></div>
+    <div class="top-right">
+      <div class="top-meta"><span id="topTitle">Tenpercent Brand Messaging Survey</span><span class="count" id="stepCount"></span></div>
+      <details class="dl" id="formDownload">
+        <summary>양식 다운로드</summary>
+        <div class="dl-menu">
+          <p>내부 구성원용 서면 인터뷰 양식입니다.</p>
+          <a href="forms/tenpercent-interview-employee.pdf" download="텐퍼센트_서면인터뷰_내부구성원용.pdf">PDF<span>인쇄 · 바로 입력</span></a>
+          <a href="forms/tenpercent-interview-employee.pptx" download="텐퍼센트_서면인터뷰_내부구성원용.pptx">PPT<span>파워포인트 · 키노트</span></a>
+        </div>
+      </details>
+    </div>
   </div>
   <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 </header>
@@ -753,5 +776,8 @@ function startSurvey(startAt) {
 startSurvey();
 </script>
 
+<script>
+document.addEventListener('click', function (e) { var d = document.getElementById('formDownload'); if (d && d.open && !d.contains(e.target)) d.open = false; });
+</script>
 </body>
 </html>
